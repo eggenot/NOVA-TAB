@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Tab — NOVA TAB</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Dynamic Wallpaper Layers (Supports Static Image with Motion & Parallax, GIF, and MP4/WebM Video) -->
+  <div id="wallpaper-container">
+    <div id="wallpaper-layer-a" class="wallpaper-layer active"></div>
+    <div id="wallpaper-layer-b" class="wallpaper-layer"></div>
+    <video id="wallpaper-video-a" class="wallpaper-layer wallpaper-video" autoplay loop muted playsinline></video>
+    <video id="wallpaper-video-b" class="wallpaper-layer wallpaper-video" autoplay loop muted playsinline></video>
+    <div id="wallpaper-overlay"></div>
+  </div>
+
+  <!-- Top Left: GitHub Link -->
+  <a
+    id="github-top-link"
+    href="https://github.com/eggenot?tab=repositories"
+    target="_blank"
+    rel="noopener noreferrer"
+    title="Buka beranda GitHub"
+  >
+    eggenot
+  </a>
+
+  <!-- Restore UI Button when View Background mode is active -->
+  <button id="restore-ui-btn" class="glass-btn hidden" title="Tampilkan UI">Show UI</button>
+
+  <!-- Main Workspace -->
+  <main id="app-layout">
+    <!-- Left Zone: Interactive Pixel Character -->
+    <section id="character-zone" aria-label="Interactive Character">
+      <div id="character-wrapper">
+        <div id="character-speech" class="hidden"></div>
+        <canvas id="character-canvas" width="128" height="128" title="Klik atau arahkan kursor!"></canvas>
+        <div id="character-controls-hint">
+          <button type="button" class="mini-pill" data-anim="dance">Dance</button>
+          <button type="button" class="mini-pill" data-anim="jump">Jump</button>
+          <button type="button" class="mini-pill" data-anim="sleep">Sleep</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Center Zone: 10 Shortcuts + Search Bar -->
+    <section id="center-zone">
+      <div id="shortcuts-grid" aria-label="Website Shortcuts"></div>
+
+      <form id="search-form" class="glass-panel" autocomplete="off">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Search the web..."
+          aria-label="Search the web"
+          autofocus
+        />
+        <button type="submit" id="search-submit" aria-label="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </form>
+    </section>
+
+    <!-- Right Zone: Dino Run Mini-Game -->
+    <section id="minigame-zone" aria-label="Dino Run Mini-Game">
+      <div id="game-card" class="glass-panel">
+        <div class="game-header">
+          <span class="game-title">NOVA RUN</span>
+          <div class="game-scores">
+            <span>HI <strong id="game-hi-score">00000</strong></span>
+            <span id="game-score">00000</span>
+          </div>
+          <div class="game-actions">
+            <button type="button" id="game-sound-btn" title="Toggle Sound" aria-label="Toggle Sound">🔊</button>
+            <button type="button" id="game-pause-btn" title="Pause / Resume" aria-label="Pause Game">⏸</button>
+            <button type="button" id="game-restart-btn" title="Restart Game" aria-label="Restart Game">↻</button>
+          </div>
+        </div>
+        <div class="game-canvas-wrap">
+          <canvas id="dino-canvas" width="340" height="170"></canvas>
+          <div id="game-overlay-msg">Press Space / Tap to Run</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Left: Real-time Clock & Date -->
+  <div id="clock-widget">
+    <div id="clock-time">00:00</div>
+    <div id="clock-date">Memuat tanggal...</div>
+  </div>
+
+  <!-- Bottom Right: View Background + Gear Settings Button -->
+  <div id="bottom-right-controls">
+    <button id="view-bg-btn" class="glass-pill-btn" type="button" title="Sembunyikan / Tampilkan UI">
+      View Background
+    </button>
+    <button id="settings-trigger" class="glass-btn" title="Pengaturan NOVA TAB" aria-label="Open Settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Settings Modal Overlay -->
+  <div id="settings-backdrop" class="hidden">
+    <aside id="settings-panel" class="glass-panel" role="dialog" aria-modal="true" aria-label="NOVA TAB Settings">
+      <div class="settings-header">
+        <h2>NOVA TAB Settings</h2>
+        <button type="button" id="settings-close" aria-label="Close Settings">✕</button>
+      </div>
+
+      <nav class="settings-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="tab-wallpaper">Wallpaper</button>
+        <button class="tab-btn" data-tab="tab-character">Character</button>
+        <button class="tab-btn" data-tab="tab-shortcuts">Shortcuts</button>
+        <button class="tab-btn" data-tab="tab-widgets">Widgets & Theme</button>
+      </nav>
+
+      <div class="settings-body">
+        <!-- TAB 1: WALLPAPER MANAGER -->
+        <div id="tab-wallpaper" class="tab-content active">
+          <div class="setting-row">
+            <label for="wp-auto-toggle">Pergantian Wallpaper Otomatis</label>
+            <input type="checkbox" id="wp-auto-toggle" />
+          </div>
+          <div class="setting-row">
+            <label for="wp-interval">Interval Pergantian (detik, 0 = tiap tab baru)</label>
+            <input type="number" id="wp-interval" min="0" max="3600" step="5" />
+          </div>
+          <div class="setting-row">
+            <label for="wp-darkness">Tingkat Kegelapan Overlay (<span id="wp-darkness-val">35%</span>)</label>
+            <input type="range" id="wp-darkness" min="0" max="85" value="35" />
+          </div>
+          <div class="setting-row">
+            <label for="wp-parallax-toggle">Wallpaper Mengikuti Kursor (Parallax)</label>
+            <input type="checkbox" id="wp-parallax-toggle" />
+          </div>
+          <div class="setting-row">
+            <label for="wp-parallax-strength">Kekuatan Gerak Kursor (<span id="wp-parallax-strength-val">24px</span>)</label>
+            <input type="range" id="wp-parallax-strength" min="0" max="60" step="2" value="24" />
+          </div>
+          <div class="setting-row">
+            <label class="btn-upload">
+              + Upload Wallpaper Gambar
+              <input type="file" id="wp-upload-input" accept="image/*" hidden />
+            </label>
+            <button type="button" id="wp-next-now" class="btn-secondary">Ganti Sekarang</button>
+          </div>
+          <p class="hint-text">Tip: Taruh file gambar/GIF/MP4 di folder <code>wallpapers/</code> lalu daftarkan di <code>wallpapers/manifest.json</code>.</p>
+          <div id="wallpaper-grid" class="wp-grid"></div>
+        </div>
+
+        <!-- TAB 2: CHARACTER CUSTOMIZATION -->
+        <div id="tab-character" class="tab-content">
+          <div class="setting-row">
+            <label for="char-enabled">Tampilkan Karakter Interaktif</label>
+            <input type="checkbox" id="char-enabled" />
+          </div>
+          <div class="setting-row">
+            <label for="char-preset">Pilih Preset Karakter</label>
+            <select id="char-preset">
+              <option value="nova">Nova Bot (Cyber Cat)</option>
+              <option value="astro">Astro Knight (Space Explorer)</option>
+              <option value="slime">Neon Slime (Pixel Spirit)</option>
+              <option value="custom">Custom Uploaded Sprite</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <div class="char-download-group">
+              <a id="char-template-download" href="#" download="nova-character-template.png" class="btn-secondary link-btn">
+                Download Template PNG
+              </a>
+              <a id="char-sample-download" href="#" download="nova-character-custom-sample.png" class="btn-secondary link-btn">
+                Download Contoh File PNG
+              </a>
+            </div>
+          </div>
+          <p class="hint-text">
+            Template & contoh file berukuran <strong>256×512 px</strong> (4 kolom × 8 baris, tiap kotak 64×64 px).
+            Urutan baris dari atas ke bawah: <code>1: idle</code>, <code>2: hover</code>, <code>3: click</code>, <code>4: spam</code>, <code>5: walk</code>, <code>6: jump</code>, <code>7: dance</code>, <code>8: sleep</code>.
+          </p>
+          <div class="setting-row">
+            <label class="btn-upload">
+              Upload Sprite Sheet PNG
+              <input type="file" id="char-sprite-upload" accept="image/png,image/webp,image/gif" hidden />
+            </label>
+            <span class="hint-text">Grid 8 baris × 4 kolom (64×64/frame)</span>
+          </div>
+          <div class="setting-row">
+            <label for="char-default-anim">Animasi Default (Idle)</label>
+            <select id="char-default-anim">
+              <option value="idle">Idle</option>
+              <option value="walk">Walk</option>
+              <option value="dance">Dance</option>
+              <option value="sleep">Sleep</option>
+              <option value="happy">Happy</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <label for="char-scale">Ukuran Karakter (<span id="char-scale-val">1.0x</span>)</label>
+            <input type="range" id="char-scale" min="0.6" max="1.8" step="0.1" value="1.0" />
+          </div>
+          <div class="setting-row">
+            <label for="char-speed">Kecepatan Animasi (<span id="char-speed-val">1.0x</span>)</label>
+            <input type="range" id="char-speed" min="0.4" max="2.5" step="0.1" value="1.0" />
+          </div>
+          <div class="setting-row">
+            <label for="char-pos-y">Posisi Vertikal (<span id="char-pos-y-val">50%</span>)</label>
+            <input type="range" id="char-pos-y" min="20" max="80" step="2" value="50" />
+          </div>
+        </div>
+
+        <!-- TAB 3: SHORTCUTS MANAGER -->
+        <div id="tab-shortcuts" class="tab-content">
+          <div class="shortcut-add-box">
+            <input type="text" id="sc-new-name" placeholder="Nama Website (mis. Notion)" maxlength="18" />
+            <input type="url" id="sc-new-url" placeholder="https://..." />
+            <button type="button" id="sc-add-btn" class="btn-primary">Tambah</button>
+          </div>
+          <p class="hint-text">Maksimal 10 shortcut. Gunakan tombol ↑ ↓ untuk mengatur urutan.</p>
+          <div id="shortcuts-manager-list" class="sc-list"></div>
+        </div>
+
+        <!-- TAB 4: WIDGETS, MINI-GAME & THEME -->
+        <div id="tab-widgets" class="tab-content">
+          <div class="setting-row">
+            <label for="view-bg-shortcut-key">Tombol Keyboard View Background</label>
+            <div class="shortcut-key-group">
+              <button type="button" id="view-bg-key-capture" class="btn-secondary">
+                Tombol: <strong id="view-bg-key-label">B</strong>
+              </button>
+              <span class="hint-text">Klik lalu tekan tombol</span>
+            </div>
+          </div>
+          <div class="setting-row">
+            <label for="game-enabled">Aktifkan Mini-Game (Dino Run)</label>
+            <input type="checkbox" id="game-enabled" />
+          </div>
+          <div class="setting-row">
+            <label for="game-sound-setting">Efek Suara Mini-Game</label>
+            <input type="checkbox" id="game-sound-setting" />
+          </div>
+          <div class="setting-row">
+            <label for="clock-enabled">Tampilkan Jam & Tanggal</label>
+            <input type="checkbox" id="clock-enabled" />
+          </div>
+          <div class="setting-row">
+            <label for="theme-accent">Warna Aksen Tema</label>
+            <input type="color" id="theme-accent" value="#38bdf8" />
+          </div>
+          <div class="setting-row">
+            <label for="glass-blur">Intensitas Blur Glassmorphism (<span id="glass-blur-val">16px</span>)</label>
+            <input type="range" id="glass-blur" min="4" max="32" step="2" value="16" />
+          </div>
+          <hr class="divider" />
+          <div class="setting-row">
+            <span>Kembalikan semua pengaturan ke awal</span>
+            <button type="button" id="reset-defaults-btn" class="btn-danger">Reset ke Default</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="character.js"></script>
+  <script src="minigame.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

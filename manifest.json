@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "NOVA TAB",
+  "version": "1.2.0",
+  "description": "Interactive Chrome New Tab Extension with Dynamic Wallpapers (Image/GIF/MP4 + Motion), Pixel Character, Dino Run Mini-Game, and Glassmorphism UI.",
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "permissions": [
+    "storage"
+  ]
+}
